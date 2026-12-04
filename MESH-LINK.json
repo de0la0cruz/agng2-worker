@@ -1,0 +1,26 @@
+{
+  "schema": "gbotar0.mesh-link/v1",
+  "repo": "de0la0cruz/agng2-worker",
+  "group": "01-core-hubs",
+  "kind": "agng2-public-pointer",
+  "hub": "https://github.com/de0la0cruz/GbotAR0",
+  "mesh": {
+    "replication": "00-Olympus/tools/git-mesh-sync.sh (studio, mini, air, box)",
+    "discerner": "00-Olympus/tools/mesh-router.py + mesh-links.json (Studio single writer, 5-minute hook)"
+  },
+  "linked_siblings": [
+    "de0la0cruz/agng2-cloud-bridge",
+    "de0la0cruz/agng2-web",
+    "de0la0cruz/agng2-cloud-web",
+    "de0la0cruz/agng2-maintainer"
+  ],
+  "routing": {
+    "app code (src/, app/, lib/, components/, tests/, scripts/, package.json, *.ts)": "stays in this repo",
+    "this MESH-LINK.json and other pointer files": "recorded in the hub pointer log",
+    "shared SOP-*.md / LICENSE": "routed to every linked repo that carries the same file and was in sync"
+  },
+  "private_corpus": "unlinked; never routed",
+  "rules": "zero deletions, no force-push, no history rewrite",
+  "green": false,
+  "live": false
+}
