@@ -120,7 +120,7 @@ class App:
         t0 = time.time()
         try:
             with self.opener.open(req, timeout=timeout) as r:
-                status, text, loc = r.status, r.read(400000).decode("utf-8", "replace"), r.headers.get("location")
+                status, text, loc = r.status, r.read(16000000).decode("utf-8", "replace"), r.headers.get("location")
         except urllib.error.HTTPError as e:
             status, text, loc = e.code, e.read(20000).decode("utf-8", "replace"), e.headers.get("location")
         except Exception as e:
