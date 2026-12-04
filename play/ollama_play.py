@@ -189,7 +189,7 @@ def check(action, res):
     return True, note
 
 
-def ollama_chat(base, model, messages, timeout=180):
+def ollama_chat(base, model, messages, timeout=int(os.environ.get("OLLAMA_PLAY_TIMEOUT", "180"))):
     body = {"model": model, "messages": messages, "stream": False, "format": "json",
             "options": {"temperature": 0, "seed": 7, "num_ctx": 8192}}
     req = urllib.request.Request(base.rstrip("/") + "/api/chat", data=json.dumps(body).encode(),
@@ -338,6 +338,7 @@ def main(argv=None):
     ctx = {"repo": REPO, "play": PLAY, "tmp": os.path.join(log_dir, "tmp"), "host": result["host"]}
     os.makedirs(ctx["tmp"], exist_ok=True)
     procs = []
+    done_ok = set()
     try:
         if sc.get("workspace_app_dir"):
             if not os.path.isfile(os.path.join(args.workspace, "pnpm-workspace.yaml")) or \
@@ -366,7 +367,6 @@ def main(argv=None):
         app = App(expand(sc["base_url"], ctx), sc.get("csrf_cookie"))
         actions = sc["actions"]
         menu = "\n".join("- %s: %s" % (k, v["describe"]) for k, v in actions.items())
-        done_ok = set()
         history = []
         invalid = 0
         for step in range(1, sc.get("max_steps", 14) + 1):
@@ -409,7 +409,7 @@ def main(argv=None):
             result["notes"].append("required actions not completed: %s" % ", ".join(missing))
     except Exception as e:
         result["notes"].append("error: %s" % str(e)[:300])
-        result["missing"] = result.get("missing", sc["required"])
+        result["missing"] = result.get("missing", [r for r in sc["required"] if r not in done_ok])
     finally:
         stop(procs)
     fin = now()
