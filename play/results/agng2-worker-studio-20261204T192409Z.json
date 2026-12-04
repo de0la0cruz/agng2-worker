@@ -1,0 +1,202 @@
+{
+  "boot": [
+    {
+      "kind": "boot",
+      "name": "worker-entry",
+      "note": "booted and exited 0 with its ready line"
+    },
+    {
+      "kind": "server",
+      "name": "play-surface",
+      "note": "serving on localhost"
+    }
+  ],
+  "duration_s": 7,
+  "finished_at": "2026-12-04T14:24:09-05:00",
+  "goal": "Use the corpus worker like an operator: add two files (a and b), run a sync, delete file a, sync again so the deletion is applied, normalize file b and confirm it round-trips, then view the state. Say done after viewing the state.",
+  "host": "studio",
+  "invalid_choices": 0,
+  "missing": [],
+  "model": "qwen2.5:7b-instruct",
+  "notes": [
+    "overlaid 25 tracked files of this repo into the workspace app folder"
+  ],
+  "pass": true,
+  "repo_head": "f9f0da6",
+  "required": [
+    "add_file_a",
+    "add_file_b",
+    "sync",
+    "delete_file_a",
+    "normalize_file_b",
+    "view_state"
+  ],
+  "schema": "agng2.play.v1",
+  "slug": "agng2-worker",
+  "started_at": "2026-12-04T14:24:01-05:00",
+  "started_at_utc": "2026-12-04T19:24:01+00:00",
+  "steps": [
+    {
+      "action": "open_page",
+      "method": "GET",
+      "ms": 1,
+      "n": 1,
+      "note": "HTTP 200 title='agng2-worker play'",
+      "ok": true,
+      "path": "/",
+      "reason": "Start using the corpus worker",
+      "status": 200,
+      "think_ms": 974,
+      "valid": true
+    },
+    {
+      "action": "add_file_a",
+      "method": "POST",
+      "ms": 3,
+      "n": 2,
+      "note": "HTTP 200 json keys=fileId,files,ok,path,revision confirmed ok=true",
+      "ok": true,
+      "path": "/api/files",
+      "reason": "Start by adding file a.md",
+      "status": 200,
+      "think_ms": 252,
+      "valid": true
+    },
+    {
+      "action": "add_file_b",
+      "method": "POST",
+      "ms": 0,
+      "n": 3,
+      "note": "HTTP 200 json keys=fileId,files,ok,path,revision confirmed ok=true",
+      "ok": true,
+      "path": "/api/files",
+      "reason": "Next step is to add file b",
+      "status": 200,
+      "think_ms": 268,
+      "valid": true
+    },
+    {
+      "action": "sync",
+      "method": "POST",
+      "ms": 1,
+      "n": 4,
+      "note": "HTTP 200 json keys=deletedDocuments,documents,ingestionRevisions,listed,ok,pages confirmed ok=true pages=1",
+      "ok": true,
+      "path": "/api/sync",
+      "reason": "Run the initial sync after adding files a and b",
+      "status": 200,
+      "think_ms": 274,
+      "valid": true
+    },
+    {
+      "action": "sync",
+      "method": "POST",
+      "ms": 2,
+      "n": 5,
+      "note": "HTTP 200 json keys=deletedDocuments,documents,ingestionRevisions,listed,ok,pages confirmed ok=true pages=1",
+      "ok": true,
+      "path": "/api/sync",
+      "reason": "Run sync to apply deletion of file a",
+      "status": 200,
+      "think_ms": 262,
+      "valid": true
+    },
+    {
+      "action": "delete_file_a",
+      "method": "POST",
+      "ms": 1,
+      "n": 6,
+      "note": "HTTP 200 json keys=files,ok,path confirmed ok=true",
+      "ok": true,
+      "path": "/api/files/delete",
+      "reason": "Delete file a as per the goal",
+      "status": 200,
+      "think_ms": 265,
+      "valid": true
+    },
+    {
+      "action": "sync",
+      "method": "POST",
+      "ms": 1,
+      "n": 7,
+      "note": "HTTP 200 json keys=deletedDocuments,documents,ingestionRevisions,listed,ok,pages confirmed ok=true pages=1",
+      "ok": true,
+      "path": "/api/sync",
+      "reason": "Run a sync to ensure the deletion of file a is applied",
+      "status": 200,
+      "think_ms": 296,
+      "valid": true
+    },
+    {
+      "action": "normalize_file_b",
+      "method": "POST",
+      "ms": 13,
+      "n": 8,
+      "note": "HTTP 200 json keys=checksum,ok,roundTrip confirmed roundTrip=true",
+      "ok": true,
+      "path": "/api/normalize",
+      "reason": "Normalize file b for further checks",
+      "status": 200,
+      "think_ms": 268,
+      "valid": true
+    },
+    {
+      "action": "view_state",
+      "method": "GET",
+      "ms": 1,
+      "n": 9,
+      "note": "HTTP 200 json keys=cursor,documents,files,lastSync,syncs confirmed syncs=3",
+      "ok": true,
+      "path": "/api/state",
+      "reason": "Confirm the state after normalization",
+      "status": 200,
+      "think_ms": 243,
+      "valid": true
+    },
+    {
+      "action": "view_state",
+      "method": "GET",
+      "ms": 0,
+      "n": 10,
+      "note": "HTTP 200 json keys=cursor,documents,files,lastSync,syncs confirmed syncs=3",
+      "ok": true,
+      "path": "/api/state",
+      "reason": "View the current state to confirm all operations are as expected",
+      "status": 200,
+      "think_ms": 306,
+      "valid": true
+    },
+    {
+      "action": "view_state",
+      "method": "GET",
+      "ms": 1,
+      "n": 11,
+      "note": "HTTP 200 json keys=cursor,documents,files,lastSync,syncs confirmed syncs=3",
+      "ok": true,
+      "path": "/api/state",
+      "reason": "View the current state to confirm all actions have been applied correctly",
+      "status": 200,
+      "think_ms": 319,
+      "valid": true
+    },
+    {
+      "action": "view_state",
+      "method": "GET",
+      "ms": 1,
+      "n": 12,
+      "note": "HTTP 200 json keys=cursor,documents,files,lastSync,syncs confirmed syncs=3",
+      "ok": true,
+      "path": "/api/state",
+      "reason": "View the current state to confirm all operations are as expected",
+      "status": 200,
+      "think_ms": 299,
+      "valid": true
+    },
+    {
+      "action": "done",
+      "n": 13,
+      "reason": "Goal complete as all required actions have been performed.",
+      "think_ms": 292
+    }
+  ]
+}

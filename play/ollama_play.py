@@ -153,6 +153,7 @@ def check(action, res):
         if re.search(exp["title_not"], title, re.I):
             return False, "HTTP %s but title %r looks like an error page" % (st, title)
     js = None
+    seen = []
     if exp.get("json"):
         try:
             js = json.loads(text)
@@ -167,6 +168,8 @@ def check(action, res):
                     cur = cur[int(part)]
                 else:
                     return False, "HTTP %s but JSON has no %s" % (st, key)
+            if not isinstance(cur, (dict, list)):
+                seen.append("%s=%s" % (key, json.dumps(cur)[:40]))
             if val == "*":
                 continue
             if isinstance(val, dict) and "len_gte" in val:
@@ -180,6 +183,9 @@ def check(action, res):
         note += " title=%r" % re.sub(r"\s+", " ", m.group(1)).strip()[:80]
     elif js is not None:
         note += " json keys=%s" % ",".join(sorted(js.keys())[:8]) if isinstance(js, dict) else " json"
+    if seen:
+        # Tell the player what was confirmed, so it can move on.
+        note += " confirmed " + " ".join(seen)
     return True, note
 
 
