@@ -1,0 +1,25 @@
+{
+  "name": "@agng/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "terminology:reindex": "node --import tsx src/reindex-terminology.ts",
+    "start": "node --import tsx src/index.ts"
+  },
+  "dependencies": {
+    "@agng/ai": "workspace:*",
+    "@agng/cloud-contracts": "workspace:*",
+    "@agng/db": "workspace:*",
+    "@agng/document-processing": "workspace:*",
+    "@agng/dropbox": "workspace:*",
+    "@agng/regex-ontology": "workspace:*",
+    "@agng/retrieval": "workspace:*",
+    "@agng/shared": "workspace:*",
+    "bullmq": "5.79.3",
+    "drizzle-orm": "0.45.2",
+    "zod": "4.4.3"
+  }
+}

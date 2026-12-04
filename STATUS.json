@@ -1,0 +1,8 @@
+{
+  "repo": "de0la0cruz/agng2-worker",
+  "source_app": "apps/worker",
+  "green": false,
+  "live": false,
+  "note": "Sanitized public extract for peer review. Not verified green, not live. Workspace dependencies are not included.",
+  "ledger_tip_hash": null
+}

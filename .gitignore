@@ -1,0 +1,24 @@
+# secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*credentials*
+secrets/
+
+# local agent state
+claude-backend.json
+.claude/
+.claude*
+
+# dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+._*
