@@ -1,0 +1,26 @@
+{
+  "slug": "agng2-worker",
+  "workspace_app_dir": "apps/worker",
+  "base_url": "http://127.0.0.1:8781",
+  "start": [
+    {"name": "worker-entry", "kind": "boot", "cmd": ["node", "--import", "tsx", "src/index.ts"], "cwd": "{app}",
+     "env": {"MOCK_EXTERNAL_SERVICES": "true", "LOG_LEVEL": "info"}, "ready_log": "Worker ready", "timeout": 120},
+    {"name": "play-surface", "cmd": ["node", "--import", "tsx", "play/server.ts"], "cwd": "{app}",
+     "env": {"PLAY_PORT": "8781", "MOCK_EXTERNAL_SERVICES": "true"}, "port": 8781,
+     "ready_url": "http://127.0.0.1:8781/", "timeout": 120}
+  ],
+  "goal": "Use the corpus worker like an operator: add two files (a and b), run a sync, delete file a, sync again so the deletion is applied, normalize file b and confirm it round-trips, then view the state. Say done after viewing the state.",
+  "required": ["add_file_a", "add_file_b", "sync", "delete_file_a", "normalize_file_b", "view_state"],
+  "max_steps": 14,
+  "actions": {
+    "open_page": {"describe": "open the worker play page", "method": "GET", "path": "/", "expect": {"contains": ["agng2-worker play surface"]}},
+    "add_file_a": {"describe": "add file /corpus/a.md to the source folder", "method": "POST", "path": "/api/files", "body": {"path": "/corpus/a.md", "text": "Source a."}, "expect": {"json": {"ok": true}}},
+    "add_file_b": {"describe": "add file /corpus/b.md to the source folder", "method": "POST", "path": "/api/files", "body": {"path": "/corpus/b.md", "text": "Source b."}, "expect": {"json": {"ok": true}}},
+    "delete_file_a": {"describe": "delete file /corpus/a.md from the source folder", "method": "POST", "path": "/api/files/delete", "body": {"path": "/corpus/a.md"}, "expect": {"json": {"ok": true}}},
+    "sync": {"describe": "run the worker's sync engine once", "method": "POST", "path": "/api/sync", "body": {}, "expect": {"json": {"ok": true, "pages": "*"}}},
+    "force_full_sync": {"describe": "run a full resync that reconciles the snapshot", "method": "POST", "path": "/api/sync", "body": {"forceFull": true}, "expect": {"json": {"ok": true}}},
+    "invalidate_cursor": {"describe": "simulate the source invalidating the sync cursor", "method": "POST", "path": "/api/cursor/invalidate", "body": {}, "expect": {"json": {"ok": true}}},
+    "normalize_file_b": {"describe": "normalize /corpus/b.md into storage and read it back", "method": "POST", "path": "/api/normalize", "body": {"path": "/corpus/b.md"}, "expect": {"json": {"roundTrip": true}}},
+    "view_state": {"describe": "view the worker state (files, documents, cursor, syncs)", "method": "GET", "path": "/api/state", "expect": {"json": {"files": "*", "syncs": "*"}}}
+  }
+}
